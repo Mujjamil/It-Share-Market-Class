@@ -25,7 +25,7 @@ main{height:1920px;width:1080px;position:relative;overflow:hidden}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,#051d18ef,#062419a1 12%,#08241b0d 29%,#08241b00 41%,#09271fd9 58%,#09271f 65%,#041a14)}
 header,footer{display:flex;align-items:center;gap:26px;position:absolute;left:80px}
 header{top:94px;font-size:33px;font-weight:550;letter-spacing:3px;line-height:1.2;text-transform:uppercase}
-header img{width:116px;filter:brightness(0) invert(1)}
+header img{width:138px;padding:9px;background:white;border-radius:12px}
 section{position:absolute;left:80px;top:1080px}
 .label{display:flex;align-items:center;gap:22px;text-transform:uppercase;letter-spacing:6px;color:#a9efc3;font-size:32px;font-weight:500}
 .label:before{content:'';width:64px;height:3px;background:currentColor}
@@ -36,7 +36,7 @@ footer{top:1586px;font-size:51px;letter-spacing:-.6px}
 .portrait img{width:268%;margin:-7% 0 0 -119%}
 </style></head><body><main>
 <img class="photo" src="public/reels/${id}.jpg"><div class="shade"></div>
-<header><img src="public/lt.svg">Share Market<br>Academy</header>
+<header><img src="public/lt-academy.png">LT Share Market<br>Academy</header>
 <section><div class="label">Chart lessons &nbsp; / &nbsp; 0${i + 1}</div><h1>${topic}</h1><p>${title}</p></section>
 <footer><div class="portrait"><img src="public/lalit-thakur-classroom.jpg"></div>Lalit Thakur</footer>
 </main></body></html>`);

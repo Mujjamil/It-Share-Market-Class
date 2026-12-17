@@ -1,16 +1,22 @@
+import courses from "./courses.json";
 import CourseVisual from "./CourseVisual";
-import { Teaching, Reels } from "./Media";
+import { Teaching, Reels, AcademyVideos } from "./Media";
 import React, { useState, useRef, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight,
+  Users,
+  Languages,
+  Headphones,
+  Wallet,
   ArrowRight,
   Search,
   Menu,
   X,
   ChartCandlestick,
   GraduationCap,
-  ShieldCheck,
+  MessagesSquare,
+  UserRoundCheck,
   TrendingUp,
   BookOpen,
   Phone,
@@ -43,38 +49,65 @@ const nav = [
   "Contact Us",
 ];
 const slug = (s) => "#" + s.toLowerCase().replaceAll(" ", "-");
-const courses = [
+const inclusions = [
   [
-    BookOpen,
-    "Beginner Course",
-    "Understand how shares trade on the NSE and BSE. Walk through a sample order from your watchlist to your portfolio.",
-    ["Market terminology", "Demat accounts", "Order types"],
-  ],
-  [
-    ChartCandlestick,
-    "Technical Analysis",
-    "Read a candlestick chart and mark the levels where buyers and sellers have stepped in before.",
-    ["Candlestick patterns", "Support and resistance", "Price and volume"],
+    GraduationCap,
+    "Basic to advanced training",
+    "Start with market basics and progress to trading strategies.",
   ],
   [
     TrendingUp,
-    "Advanced Trading",
-    "Compare setups across timeframes and practise writing entry and exit rules for a simulated trade.",
-    ["Trend analysis", "Strategy testing", "Trading journals"],
+    "Price action",
+    "Study how price movements shape trading strategies.",
   ],
   [
-    ShieldCheck,
-    "Risk Management",
-    "Use example trades to calculate position size and decide how much you are prepared to lose before entering.",
-    ["Stop losses", "Risk and reward", "Position sizing"],
+    ChartCandlestick,
+    "Unlimited practice",
+    "Practise reading charts and testing your own strategies.",
+  ],
+  [
+    MessagesSquare,
+    "Live sessions",
+    "Ask questions as your mentor walks through examples.",
+  ],
+  [Users, "Small batches", "Learn in a group of up to five students."],
+  [
+    Languages,
+    "Three languages",
+    "Choose Hindi, Marathi or English for your classes.",
+  ],
+  [
+    BookOpen,
+    "Study materials",
+    "Review the lessons at home with the course materials.",
+  ],
+  [
+    Wallet,
+    "Free demat account",
+    "Ask the academy how to open a free demat account.",
+  ],
+  [
+    Headphones,
+    "Lifetime support",
+    "Get ongoing help after the course at no extra cost.",
+  ],
+  [
+    UserRoundCheck,
+    "Lifetime group membership",
+    "Stay connected with the academy’s group after your classes end.",
   ],
 ];
+const headOffice =
+  "Office 131, Vision One Mall, above Decathlon, Bhumkar Chowk, Pimpri-Chinchwad, Pune, Maharashtra 411033";
+const headOfficeMap =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent(headOffice);
 const googleReviews = 235;
 const benefits = [
   [GraduationCap, courses.length, "Courses"],
   [
     ChartCandlestick,
-    courses.flatMap((course) => course[3]).length,
+    courses.flatMap((course) => course.topics).length,
     "Course topics",
   ],
   [Star, googleReviews, "Google reviews"],
@@ -83,9 +116,9 @@ const benefits = [
 function Logo() {
   return (
     <a className="logo flex items-center" href="#home">
-      <img width="55" height="38" src="/lt.svg" alt="LT" />
+      <img width="1586" height="992" src="/lt-academy.png" alt="" />
       <span>
-        Share Market<b>Academy</b>
+        LT Share Market{" "}<b>Academy</b>
       </span>
     </a>
   );
@@ -172,7 +205,7 @@ function Inquiry({ course = "Help me choose" }) {
         Course
         <select name="course" defaultValue={course}>
           <option>Help me choose</option>
-          {courses.map(([, name]) => (
+          {courses.map(({ name }) => (
             <option key={name}>{name}</option>
           ))}
         </select>
@@ -198,45 +231,42 @@ function Inquiry({ course = "Help me choose" }) {
 }
 const categories = [
   "All courses",
-  "Market basics",
-  "Technical analysis",
-  "Advanced trading",
-  "Risk management",
+  ...new Set(courses.map((course) => course.category)),
 ];
+const normalize = (text) =>
+  text
+    .toLowerCase()
+    .replace(/-/g, " ")
+    .replace(/\bchains\b/g, "chain");
 function App() {
-  const [expand, setExpand] = useState(-1);
+  const [expand, setExpand] = useState([]);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState(0);
   const [search, setSearch] = useState("");
   const [scrolled, setScrolled] = useState(false);
-  const matches = courses.map(([, name, desc, topics], i) => {
-    const words = [
-      categories[i + 1],
-      name,
-      desc,
-      ...topics,
-      i === 0 ? "stock market basics investing shares" : "",
-      i === 1 ? "chart reading candlesticks" : "",
-      i === 3 ? "stop loss" : "",
-    ]
-      .join(" ")
-      .toLowerCase();
+  const requestedCard = useRef(null);
+  const terms = normalize(search).split(/\s+/);
+  const matches = courses.map(({ name, desc, topics, category }) => {
+    const words = normalize([category, name, desc, ...topics].join(" "));
     return (
-      (!filter || filter === i + 1) &&
-      search
-        .toLowerCase()
-        .split(/\s+/)
-        .every((word) => words.includes(word))
+      (!filter || categories[filter] === category) &&
+      terms.every((word) => words.includes(word))
     );
   });
   function choose(n, keyword = "") {
     setFilter(n);
     setQuery(keyword);
     setSearch(keyword);
-    setExpand(-1);
+    setExpand([]);
   }
   useEffect(() => {
     ScrollTrigger.refresh();
+    if (requestedCard.current !== null) {
+      const card = document.getElementById(`card-${requestedCard.current}`);
+      requestedCard.current = null;
+      card?.focus({ preventScroll: true });
+      card?.scrollIntoView({ block: "nearest" });
+    }
   }, [filter, search, expand]);
 
   const [menu, setMenu] = useState(false),
@@ -364,7 +394,7 @@ function App() {
           <div className="wrap stage">
             <div className="hero-copy">
               <a href="#contact-us" className="location">
-                <MapPin size={16} /> Thergaon, Pune
+                <MapPin size={16} /> Bhumkar Chowk, Pune
               </a>
               <h1>
                 Learn stock
@@ -374,8 +404,8 @@ function App() {
                 with <span>Lalit Thakur</span>
               </h1>
               <p>
-                Build your trading skills with practical lessons, real charts
-                and personal guidance in our Pune classroom.
+                Learn with live, interactive lessons in batches of up to five
+                students. Classes are available in Hindi, Marathi and English.
               </p>
               <div className="actions">
                 <button className="btn" onClick={() => demo()}>
@@ -452,41 +482,102 @@ function App() {
               </button>
             </div>
           )}
-          <div className="course-list">
-            {courses.map(
-              ([, name, desc, topics], i) =>
-                matches[i] && (
-                  <article key={name}>
-                    <button
-                      aria-expanded={expand === i}
-                      onClick={() => setExpand(expand === i ? -1 : i)}
+          {!filter && !search ? (
+            <ul className="course-directory" aria-label="All courses">
+              {courses.map(({ id, name, category }, i) => (
+                <li key={id}>
+                  <button
+                    onClick={() => {
+                      requestedCard.current = i;
+                      choose(categories.indexOf(category));
+                    }}
+                  >
+                    {name}
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="course-list" id="course-topics">
+              {courses.map(
+                ({ id, name, desc, topics }, i) =>
+                  matches[i] && (
+                    <article
+                      className="course-card"
+                      id={`card-${i}`}
+                      tabIndex={-1}
+                      key={name}
+                      aria-labelledby={`course-${i}`}
                     >
-                      <CourseVisual index={i} />
-                      <span className="title">
-                        {name}
-                        {expand === i ? <Minus /> : <Plus />}
-                      </span>
-                    </button>
-                    {expand === i && (
-                      <div className="details">
-                        <p>{desc}</p>
-                        {topics.map((t) => (
-                          <span
-                            className="flex items-center gap-2 mt-2"
-                            key={t}
-                          >
-                            <Check size={16} />
-                            {t}
-                          </span>
-                        ))}
+                      <div className="course-intro">
+                        <CourseVisual id={id} />
+                        <div>
+                          <h3 className="title" id={`course-${i}`}>
+                            {name}
+                          </h3>
+                          <p className="course-summary">{desc}</p>
+                        </div>
                       </div>
-                    )}
-                    <button className="link" onClick={() => demo(name)}>
-                      Book free demo <ArrowUpRight />
-                    </button>
-                  </article>
-                ),
-            )}
+                      <div className="course-actions">
+                        <button
+                          className="topics-toggle"
+                          aria-expanded={expand.includes(i)}
+                          aria-controls={`lessons-${i}`}
+                          onClick={() =>
+                            setExpand((open) =>
+                              open.includes(i)
+                                ? open.filter((id) => id !== i)
+                                : [...open, i],
+                            )
+                          }
+                        >
+                          {expand.includes(i) ? (
+                            <Minus size={16} />
+                          ) : (
+                            <Plus size={16} />
+                          )}
+                          {expand.includes(i)
+                            ? "Hide topics"
+                            : `View ${topics.length} topics`}
+                        </button>
+                        <button className="link" onClick={() => demo(name)}>
+                          Book free demo <ArrowUpRight size={16} />
+                        </button>
+                      </div>
+                      <ul
+                        className="details"
+                        id={`lessons-${i}`}
+                        hidden={!expand.includes(i)}
+                      >
+                        {topics.map((topic) => (
+                          <li key={topic}>
+                            <Check size={16} />
+                            {topic}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ),
+              )}
+            </div>
+          )}
+          <div className="inclusions">
+            <h2>What’s included</h2>
+            <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              {inclusions.map(([Icon, title, description]) => (
+                <li key={title} className="flex gap-4">
+                  <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="partners">
+              <strong>Official partners</strong> Motilal Oswal, Upstox and Kotak
+            </p>
           </div>
         </section>
         <section id="about-us" className="band" aria-labelledby="mentor-name">
@@ -494,9 +585,9 @@ function App() {
             <figure className="mentor-portrait">
               <img
                 loading="lazy"
-                width="1086"
-                height="1448"
-                src="/lalit-mentor-retouched.png"
+                width="1274"
+                height="1235"
+                src="/lalit-mentor-navy.png"
                 alt="Lalit Thakur, mentor at LT Share Market Academy"
               />
             </figure>
@@ -504,30 +595,21 @@ function App() {
               <div className="eyebrow">Meet your mentor</div>
               <h2 id="mentor-name">Lalit Thakur</h2>
               <div className="experience">
-                <small>Sample figures</small>
                 <dl>
                   <div>
-                    <dt>Trading experience</dt>
-                    <dd>6 years</dd>
+                    <dt>Students per batch</dt>
+                    <dd>Up to 5</dd>
                   </div>
                   <div>
-                    <dt>Teaching experience</dt>
-                    <dd>5 years</dd>
-                  </div>
-                  <div>
-                    <dt>Annual profit</dt>
-                    <dd>₹1,20,000</dd>
+                    <dt>Class languages</dt>
+                    <dd>3</dd>
                   </div>
                 </dl>
               </div>
               <p>
-                At LT Share Market Academy in Thergaon, Lalit teaches trading
-                through practical chart exercises. You’ll work through a trade
-                with him, from spotting a setup to deciding when to exit.
-              </p>
-              <p>
-                His goal is for you to read charts independently, explain each
-                decision and understand how much you’re risking.
+                At LT Share Market Academy, Lalit teaches trading through
+                practical chart exercises. You’ll work through a trade with him,
+                from spotting a setup to deciding when to exit.
               </p>
               <div className="flex flex-wrap items-center gap-6 mt-8">
                 <button className="btn" onClick={() => demo()}>
@@ -562,7 +644,7 @@ function App() {
           <div className="flex flex-wrap gap-6 mt-9">
             {[
               [Images, "Student gallery", place],
-              [Clapperboard, "Academy videos", place],
+              [Clapperboard, "Academy videos", "#academy-videos"],
               [Camera, "Instagram Reels", instagram + "reels/"],
             ].map(([Icon, name, url]) => (
               <a key={name} className="link" href={url}>
@@ -572,6 +654,7 @@ function App() {
               </a>
             ))}
           </div>
+          <AcademyVideos />
         </section>
         <section id="contact-us" className="band">
           <div className="wrap block-section split reveal">
@@ -579,8 +662,8 @@ function App() {
               <div className="eyebrow">Contact us</div>
               <h2>Book a free demo</h2>
               <p>
-                Ask about the next class or arrange a visit to our Thergaon
-                classroom.
+                Ask about the next batch, a free demat account or a visit to the
+                head office.
               </p>
               <div className="contact grid gap-5 mt-8">
                 <a href={"tel:+" + phone}>
@@ -595,17 +678,24 @@ function App() {
                   <Camera />
                   @lt_share_market_classes
                 </a>
-                <a href="https://www.google.com/maps/search/?api=1&query=LT+Share+Market+Academy+Thergaon+Pune">
+                <a href={headOfficeMap}>
                   <MapPin />
                   <span>
-                    Office 116, B Square Appartment, near Dange Chowk, Sainath
-                    Nagar, Sector 34, Thergaon, Pimpri-Chinchwad, Maharashtra
-                    411033
+                    <strong>Head office</strong>
+                    <br />
+                    {headOffice}
                     <b className="link mt-2">
                       Google Maps <ArrowUpRight />
                     </b>
                   </span>
                 </a>
+              </div>
+              <div className="branches mt-6 border-t border-green-900/15 pt-5">
+                <h3>Planned branches</h3>
+                <p>
+                  Makhamalabad, Nashik and Nigdi, PCMC. Contact the head office
+                  for opening dates.
+                </p>
               </div>
             </div>
             <Inquiry />
@@ -613,7 +703,12 @@ function App() {
         </section>
       </main>
       <footer className="wrap flex flex-wrap justify-between items-center gap-5">
-        <Logo />
+        <div>
+          <Logo />
+          <small className="block mt-3">
+            Invest in knowledge first, then in the share market.
+          </small>
+        </div>
         <small>
           For educational purposes only. Trading involves risk. Returns are not
           guaranteed.

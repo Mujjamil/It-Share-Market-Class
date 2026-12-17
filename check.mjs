@@ -16,27 +16,60 @@ try {
       if ((await p.evaluate(() => document.body.scrollWidth)) > width)
         throw Error("Horizontal overflow at " + width);
       await p.screenshot({ path: "/tmp/lt" + width + ".jpg" });
-      if (await p.locator("#exit-price").count())
-        throw Error("Unexpected calculator");
-      const stats = p.locator(".experience");
       if (
-        !(await stats
-          .getByText("Annual profit", { exact: true })
-          .isVisible()) ||
-        !(await stats
-          .getByText("Sample figures", { exact: true })
-          .isVisible()) ||
-        !(await stats.getByText("₹1,20,000").isVisible())
+        !(await p
+          .locator(".experience")
+          .getByText("Up to 5", { exact: true })
+          .isVisible())
       )
-        throw Error("Missing sample profit");
-      await stats.scrollIntoViewIfNeeded();
-      await p.waitForFunction(
-        () =>
-          Number(
-            getComputedStyle(document.querySelector(".mentor")).opacity,
-          ) === 1,
-      );
-      await stats.screenshot({ path: "/tmp/annual-demo-" + width + ".png" });
+        throw Error("Missing class size");
+      if (await p.locator('[href*=".pdf"], iframe[src*=".pdf"]').count())
+        throw Error("Unexpected PDF link");
+      const cards = p.locator(".course-card");
+      const directory = p.locator(".course-directory button");
+      const names = await directory.allTextContents();
+      if (names.length !== 10 || (await cards.count()))
+        throw Error("Expected names only");
+      await p
+        .locator(".course-directory")
+        .screenshot({
+          path: "/tmp/lt-directory-" + width + ".png",
+          style: "header {visibility:hidden}",
+        });
+
+      for (const select of await p.locator('select[name="course"]').all()) {
+        const options = await select.locator("option").allTextContents();
+        if (options.slice(1).join() !== names.join())
+          throw Error("Inquiry course list");
+      }
+      for (const [index, count] of [10, 4, 7, 5, 5, 5, 8, 5, 5, 3].entries()) {
+        await directory.nth(index).click();
+        const card = p.locator("#card-" + index);
+        if (
+          !(await card.evaluate((el) => el === document.activeElement)) ||
+          (await card.locator(".title").textContent()) !== names[index]
+        )
+          throw Error("Course link");
+        const toggle = card.locator(".topics-toggle");
+        await toggle.click();
+        if (
+          (await card.locator("li:visible").count()) !== count ||
+          (await cards.locator("ul:visible").count()) !== 1
+        )
+          throw Error("Incorrect course topics");
+        await p.locator(".filters button").first().click();
+      }
+      if (
+        (await p.locator(".inclusions li:visible").count()) !== 10 ||
+        !(await p.getByText(/Motilal Oswal/).isVisible()) ||
+        !(await p.getByText(/Nigdi/).isVisible())
+      )
+        throw Error("Missing benefits, partner or branch details");
+      const directions = await p
+        .locator('#contact-us a[href*="google.com/maps"]')
+        .getAttribute("href");
+      if (!decodeURIComponent(directions).includes("Vision One Mall"))
+        throw Error("Incorrect head office directions");
       await p.locator("header .btn").click();
       await p.locator("dialog input").fill("Test");
       await p.locator("dialog .btn").click();
@@ -45,20 +78,23 @@ try {
       )
         throw Error("inquiry");
       await p.keyboard.press("Escape");
+      await p.locator(".filters button").nth(2).click();
       await p
         .locator(".course-list")
         .screenshot({ path: "/tmp/course-examples-" + width + ".png" });
-      await p.locator("article>button:first-child").nth(2).click();
-      await p.locator("article .link").nth(2).click();
+      await p.locator("article .topics-toggle").first().click();
+      await p.locator("article .link").first().click();
       if (
         (await p.locator("dialog select[name=course]").inputValue()) !==
-        "Advanced Trading"
+        "Technical Analysis"
       )
         throw Error("Course selection");
       await p.keyboard.press("Escape");
       for (const [keyword, expected] of [
         ["candlesticks", "Technical Analysis"],
-        ["stop loss", "Risk Management"],
+        ["stop loss", "Stock Market Fundamentals"],
+        ["option chains", "Options Trading"],
+        ["balance sheets", "Fundamental Analysis"],
         ["zzz", ""],
       ]) {
         await p.locator(".course-search input").fill(keyword);
@@ -71,13 +107,29 @@ try {
           throw Error(keyword);
       }
       await p.locator(".results button").click();
-      if ((await p.locator("article").count()) !== 4) throw Error("Reset");
+      if ((await cards.count()) || (await directory.count()) !== 10)
+        throw Error("Reset");
       await p.locator(".filters button").nth(1).click();
       if (
-        (await p.locator("article .title").textContent()) !== "Beginner Course"
+        (await p.locator("article .title").allTextContents()).join() !==
+        "Stock Market Fundamentals,Fundamental Analysis"
       )
         throw Error("Filter");
       if (width === 1440 || width === 390) {
+        await p.locator('a[href="#academy-videos"]').click();
+        const players = p.locator("#academy-videos video");
+        if ((await players.count()) !== 2) throw Error("Missing academy videos");
+        for (const player of await players.all()) {
+          await player.evaluate(video => video.play());
+          await p.waitForFunction(video => video.currentTime > 0.4,
+            await player.elementHandle(), {timeout: 5000});
+          if (!await player.evaluate(video => video.controls && !video.muted &&
+            video.volume > 0 && video.webkitAudioDecodedByteCount > 0))
+            throw Error("Academy video audio");
+        }
+        if (!await players.first().evaluate(video => video.paused))
+          throw Error("Overlapping academy audio");
+        await players.last().evaluate(video => video.pause());
         await p.locator("#reels").scrollIntoViewIfNeeded();
         for (const clip of await p.locator(".preview").all()) {
           if (width === 1440) await clip.hover();

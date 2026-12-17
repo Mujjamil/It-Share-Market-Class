@@ -1,5 +1,5 @@
 import React from "react";
-import { ShoppingBag, ShieldCheck } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 
 function Ticket() {
   return (
@@ -151,53 +151,177 @@ function Chart({ breakout }) {
   );
 }
 
-function Risk() {
+function Snapshot({ title, rows }) {
   return (
     <>
-      <rect x="24" y="18" width="272" height="144" rx="14" fill="white" />
-      <ShieldCheck x="42" y="34" size={20} color="#087849" />
-      <text x="69" y="50" fontWeight="500" fontSize="16">
-        Risk per trade
+      <rect x="24" y="16" width="272" height="148" rx="14" fill="white" />
+      <text x="43" y="46" fontSize="17" fontWeight="500">
+        {title}
       </text>
-      <text x="42" y="83" fontSize="24" fontWeight="480">
-        ₹500
-      </text>
-      <text x="275" textAnchor="end" y="81" fontSize="14" fill="#58675f">
-        of ₹50,000
-      </text>
-      <rect x="43" y="98" width="232" height="10" rx="5" fill="#e9ede9" />
-      <rect x="43" y="98" width="2.32" height="10" fill="#c5592d" />
-      <circle cx="48" cy="133" r="4" fill="#c5592d" />
-      <text x="59" y="138" fontSize="14">
-        1% risk limit
-      </text>
-      <text x="275" y="138" textAnchor="end" fontSize="13" fill="#576b62">
-        Example
-      </text>
+      <path stroke="#dae6de" d="M43 59H277" />
+      {rows.map(([label, value], i) => (
+        <g key={label} transform={`translate(43 ${84 + 29 * i})`}>
+          <text>{label}</text>
+          <text x="234" textAnchor="end" fill="#087548">
+            {value}
+          </text>
+        </g>
+      ))}
     </>
   );
 }
 
-const examples = [
-  [
+function Study({ pattern }) {
+  return (
+    <>
+      <text x="20" y="30" fontSize="16">
+        {pattern ? "Double top" : "Moving averages"}
+      </text>
+      {[54, 84, 114, 144].map((y) => (
+        <path key={y} d={`M16 ${y}H304`} stroke="#193125" opacity=".09" />
+      ))}
+      {pattern ? (
+        <>
+          <path
+            d="M20 151L55 110L68 117L106 54L125 82L133 78L158 114L180 90L190 96L221 54L241 90L251 86L295 153"
+            stroke="#08784b"
+            strokeWidth="3"
+            fill="none"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M28 114H300M106 54H221"
+            stroke="#bd573b"
+            strokeDasharray="5 4"
+          />
+          {[106, 221].map((x) => (
+            <circle key={x} cx={x} cy="54" r="5" fill="#bd573b" />
+          ))}
+          <text x="115" y="139">
+            Neckline
+          </text>
+        </>
+      ) : (
+        <>
+          <path
+            d="M18 123L47 88L68 111L98 73L121 115L150 127L178 89L194 108L222 56L244 84L258 63L274 75L302 39"
+            fill="none"
+            stroke="#81958e"
+            strokeWidth="2"
+          />
+          <path
+            d="M18 137Q85 81 144 109T302 76"
+            stroke="#3865bb"
+            fill="none"
+            strokeWidth="3"
+          />
+          <path
+            d="M18 129Q83 68 135 113T302 56"
+            stroke="#008447"
+            fill="none"
+            strokeWidth="3"
+          />
+          <text x="188" y="157" fill="#008447">
+            EMA
+          </text>
+          <text x="250" y="157" fill="#3865bb">
+            SMA
+          </text>
+        </>
+      )}
+    </>
+  );
+}
+
+const examples = {
+  "stock-market-fundamentals": [
     "#dff4e8",
     "Sample order for 10 shares at ₹250 each, worth ₹2,500.",
     <Ticket />,
   ],
-  [
+  "fundamental-analysis": [
+    "#edf1ff",
+    "Example profit and loss statement",
+    <Snapshot
+      title="Sample income statement"
+      rows={[
+        ["Revenue", "₹80,000"],
+        ["Expenses", "₹62,000"],
+        ["Net profit", "₹18,000"],
+      ]}
+    />,
+  ],
+  "technical-analysis": [
     "#f8f6ef",
     "Candles repeatedly reverse near support and resistance zones.",
     <Chart />,
   ],
-  [
+  "chart-patterns": [
+    "#fff3e9",
+    "Double top with two peaks and a neckline",
+    <Study pattern />,
+  ],
+  "technical-indicators": [
+    "#e8f5f3",
+    "Two moving averages plotted over a price series",
+    <Study />,
+  ],
+  "futures-trading": [
+    "#f7ebde",
+    "Illustrative futures contract size",
+    <Snapshot
+      title="Sample futures contract"
+      rows={[
+        ["Lot size", "50 units"],
+        ["Price per unit", "₹200"],
+        ["Contract value", "₹10,000"],
+      ]}
+    />,
+  ],
+  "options-trading": [
+    "#eaf1fd",
+    "Example call and put premiums at one strike",
+    <Snapshot
+      title="Sample option chain"
+      rows={[
+        ["Strike price", "₹1,000"],
+        ["Call premium", "₹28"],
+        ["Put premium", "₹22"],
+      ]}
+    />,
+  ],
+  "strategy-building": [
     "#eaf2fd",
     "A breakout with example entry, target and stop levels.",
     <Chart breakout />,
   ],
-  ["#f7ebde", "A sample 1% risk limit on ₹50,000 is ₹500.", <Risk />],
-];
-export default function CourseVisual({ index }) {
-  const [background, label, graphic] = examples[index];
+  "trading-psychology": [
+    "#f5efff",
+    "Trade journal with mindset prompts",
+    <Snapshot
+      title="Trading journal"
+      rows={[
+        ["Before entry", "Check the plan"],
+        ["During trade", "Note emotions"],
+        ["After exit", "Review decisions"],
+      ]}
+    />,
+  ],
+  "additional-markets": [
+    "#dff4e8",
+    "Examples of currencies, commodities and funds",
+    <Snapshot
+      title="Market examples"
+      rows={[
+        ["Currency pair", "USD / INR"],
+        ["Commodity", "Gold"],
+        ["Mutual fund", "Equity fund"],
+      ]}
+    />,
+  ],
+};
+export default function CourseVisual({ id }) {
+  const [background, label, graphic] = examples[id];
   return (
     <svg
       className="cover"

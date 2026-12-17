@@ -1,6 +1,6 @@
 # LT Share Market Academy
 
-A responsive website for Lalit Thakur’s stock market classes in Thergaon, Pune. Visitors can explore courses, watch short classroom clips and request a free demo through WhatsApp.
+A responsive website for Lalit Thakur’s stock market classes in Pune. Visitors can explore courses, watch short classroom clips and request a free demo through WhatsApp.
 
 ![LT Share Market Academy homepage featuring Lalit Thakur and an illustrative NIFTY 50 chart](docs/homepage.jpg)
 
@@ -17,7 +17,8 @@ Open the local URL printed by Vite, usually [localhost:5173](http://localhost:51
 
 ## Features
 
-- Search four courses by topic and expand each syllabus to view the lessons.
+- Select a course name to open its category, browse cards by category or search 57 topics across ten courses.
+- Review class benefits, academy partners and planned branches directly on the site.
 - Explore illustrated examples of order placement, chart analysis, trade setups and position sizing.
 - Hover over a Reel or tap it on mobile to play a muted 10-second preview. Follow its title to watch the full clip on Instagram.
 - Start a demo inquiry from a course card with the selected course already filled in.
@@ -53,7 +54,8 @@ Built with React 19, Vite 8 and Tailwind CSS 4. GSAP and ScrollTrigger handle an
 
 | File or directory | What to edit |
 | --- | --- |
-| [src.jsx](src.jsx) | Course data, navigation, mentor details, reviews, contact links and WhatsApp inquiries |
+| [courses.json](courses.json) | Course titles, summaries, topics and filter categories. Each ID matches an illustration in CourseVisual.jsx. |
+| [src.jsx](src.jsx) | Navigation, mentor details, reviews, contact links and WhatsApp inquiries |
 | [Media.jsx](Media.jsx) | Hero chart, portrait, Reel IDs, covers and playback |
 | [CourseVisual.jsx](CourseVisual.jsx) | SVG examples for each course |
 | [style.css](style.css) | Typography, colours, section layouts and responsive rules |
@@ -67,11 +69,11 @@ Built with React 19, Vite 8 and Tailwind CSS 4. GSAP and ScrollTrigger handle an
 
 - **Courses** — Keep the course list, filter categories and corresponding visuals in the same order. Course and topic totals are calculated from the course list.
 - **Contact details** — Update the phone number, Instagram profile, Google listing, visible contact text and Maps link in `src.jsx`. Update the expected WhatsApp number in `check.mjs` too.
+- **Academy videos** — The two portrait videos under Student Success play with sound on request. Keep each MP4 and its matching JPEG poster in `public/academy/`.
 - **Reels** — Add a muted MP4 and matching JPEG still under `public/reels/`, named with the Instagram Reel ID. Update `clips` in `Media.jsx` and `lessons` in `covers.mjs`. Run `npm run covers`, then rebuild.
 
 ## Before publishing
 
-- [ ] Replace or remove the sample trading experience, teaching experience and annual profit figures in the mentor section. They are placeholders and do not establish actual performance. Update the related checks in `check.mjs`.
 - [ ] Keep the NIFTY 50 card and course charts identified as illustrations. They use static example data.
 - [ ] Verify the manually entered rating, review count, quotations, address and WhatsApp destination with the academy.
 - [ ] Confirm permission to publish the portraits, Reel excerpts, stills and branding. Review unused files in `public/` too. Vite copies that entire directory into the build.

@@ -1,0 +1,139 @@
+[
+  {
+    "id": "stock-market-fundamentals",
+    "category": "Investing",
+    "name": "Stock Market Fundamentals",
+    "desc": "Build a foundation in the share market and understand how investing and trading work.",
+    "topics": [
+      "Introduction to the share market",
+      "Types of investments",
+      "Brokerage",
+      "Primary and secondary markets",
+      "IPOs and five key IPO parameters",
+      "IPO application process",
+      "Factors affecting the share market",
+      "Buying and short selling",
+      "Stop-loss and averaging",
+      "International markets"
+    ]
+  },
+  {
+    "id": "fundamental-analysis",
+    "category": "Investing",
+    "name": "Fundamental Analysis",
+    "desc": "Learn to evaluate companies and industries using financial statements and business analysis.",
+    "topics": [
+      "Introduction to fundamental analysis",
+      "Profit and loss accounts",
+      "Balance sheets",
+      "SWOT analysis of companies and industries"
+    ]
+  },
+  {
+    "id": "technical-analysis",
+    "category": "Chart reading",
+    "name": "Technical Analysis",
+    "desc": "Learn to read charts, interpret candlesticks and identify market trends.",
+    "topics": [
+      "Candlestick analysis",
+      "Types of candles",
+      "Various timeframes",
+      "Candlestick patterns",
+      "Types of charts",
+      "Uptrends, downtrends and sideways markets",
+      "Gap-up and gap-down movements"
+    ]
+  },
+  {
+    "id": "chart-patterns",
+    "category": "Chart reading",
+    "name": "Chart Patterns",
+    "desc": "Explore common chart formations used in technical analysis.",
+    "topics": [
+      "Double tops and double bottoms",
+      "Triple tops and triple bottoms",
+      "Head and shoulders patterns",
+      "Rounding bottoms and tops",
+      "Triangles"
+    ]
+  },
+  {
+    "id": "technical-indicators",
+    "category": "Chart reading",
+    "name": "Technical Indicators",
+    "desc": "Understand the technical indicators covered by the academy.",
+    "topics": [
+      "Moving averages (EMA and SMA) with practical exercises",
+      "MACD",
+      "RSI",
+      "Pivot Points",
+      "Bollinger Bands"
+    ]
+  },
+  {
+    "id": "futures-trading",
+    "category": "Derivatives",
+    "name": "Futures Trading",
+    "desc": "Understand the futures segment, contracts and the mechanics of futures trading.",
+    "topics": [
+      "Introduction to the futures segment",
+      "How to trade futures",
+      "Benefits of the futures market",
+      "Lot sizes and futures contracts",
+      "Futures margins"
+    ]
+  },
+  {
+    "id": "options-trading",
+    "category": "Derivatives",
+    "name": "Options Trading",
+    "desc": "Explore options trading, strike selection and hedging concepts.",
+    "topics": [
+      "Call and Put options",
+      "Options explained in simple language",
+      "Strike price selection",
+      "Introduction to the option chain",
+      "ITM, OTM and ATM options",
+      "Four hedging strategies",
+      "Option adjustments",
+      "Buying and short selling options"
+    ]
+  },
+  {
+    "id": "strategy-building",
+    "category": "Strategy & mindset",
+    "name": "Strategy Building",
+    "desc": "Learn to develop and backtest your own trading strategies.",
+    "topics": [
+      "Combinations of indicators",
+      "Building your own strategies",
+      "Creating stock screeners",
+      "Backtesting your own strategy",
+      "Identifying shares for intraday and short-term trading"
+    ]
+  },
+  {
+    "id": "trading-psychology",
+    "category": "Strategy & mindset",
+    "name": "Trading Psychology and Trading Styles",
+    "desc": "Explore the mindset of trading and different trading horizons.",
+    "topics": [
+      "Trading psychology",
+      "Trading mindset",
+      "Art of intraday trading",
+      "Short-term trading",
+      "Long-term trading"
+    ]
+  },
+  {
+    "id": "additional-markets",
+    "category": "Other markets",
+    "name": "Currency, Commodity Markets and Mutual Funds",
+    "desc": "Get an introduction to additional markets and investment avenues.",
+    "topics": [
+      "Introduction to the currency market",
+      "Introduction to the commodity market",
+      "Introduction to mutual funds"
+    ]
+  }
+]

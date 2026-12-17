@@ -98,7 +98,7 @@ export function Teaching() {
     <div className="art">
       <NiftyCard />
       <img
-        src="/lalit-teaching-retouched.png"
+        src="/lalit-teaching-navy.png"
         fetchPriority="high"
         alt="Lalit Thakur pointing to a candlestick chart"
       />
@@ -194,6 +194,36 @@ export function Reels({ profile }) {
             id={id}
             title={title}
             profile={profile}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function AcademyVideos() {
+  const current = useRef(null);
+  function pauseOther(event) {
+    const video = event.currentTarget;
+    if (current.current !== video) current.current?.pause();
+    current.current = video;
+  }
+  return (
+    <section id="academy-videos" aria-labelledby="academy-title">
+      <h2 id="academy-title">Academy videos</h2>
+      <div className="academy-players">
+        {["session-1", "session-2"].map((id, index) => (
+          <video
+            key={id}
+            aria-label={`Academy video ${index + 1}`}
+            controls
+            playsInline
+            preload="none"
+            width="478"
+            height="850"
+            poster={`/academy/${id}.jpg`}
+            src={`/academy/${id}.mp4`}
+            onPlay={pauseOther}
           />
         ))}
       </div>

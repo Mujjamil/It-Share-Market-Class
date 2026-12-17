@@ -69,8 +69,8 @@ try {
         if (width < 1024) await p.locator(".toggle").tap();
         await p.locator('nav a[href="#our-courses"]').tap();
         await p.locator(".filters button").nth(2).tap();
-        await p.locator("article > button:first-child").tap();
-        await p.locator("article .link").tap();
+        await p.locator("article .topics-toggle").first().tap();
+        await p.locator("article .link").first().tap();
         assert.equal(
           await modal.locator("select[name=course]").inputValue(),
           "Technical Analysis",
