@@ -49,6 +49,7 @@ const nav = [
   "Contact Us",
 ];
 const slug = (s) => "#" + s.toLowerCase().replaceAll(" ", "-");
+const batchLimit = 10;
 const inclusions = [
   [
     GraduationCap,
@@ -70,7 +71,7 @@ const inclusions = [
     "Live sessions",
     "Ask questions as your mentor walks through examples.",
   ],
-  [Users, "Small batches", "Learn in a group of up to five students."],
+  [Users, "Small batches", `Learn in a group of up to ${batchLimit} students.`],
   [
     Languages,
     "Three languages",
@@ -102,7 +103,9 @@ const headOffice =
 const headOfficeMap =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent(headOffice);
-const googleReviews = 235;
+const fiveStarReviews = "250+";
+const marketYears = 16;
+const teachingYears = 7;
 const benefits = [
   [GraduationCap, courses.length, "Courses"],
   [
@@ -110,7 +113,7 @@ const benefits = [
     courses.flatMap((course) => course.topics).length,
     "Course topics",
   ],
-  [Star, googleReviews, "Google reviews"],
+  [Star, fiveStarReviews, "5-star Google reviews"],
   [BookOpen, "₹0", "Demo class fee"],
 ];
 function Logo() {
@@ -127,6 +130,7 @@ function Rating() {
   return (
     <a
       className="rating inline-flex items-center"
+      aria-label={`${fiveStarReviews} five-star Google reviews`}
       href={place}
       target="_blank"
       rel="noreferrer"
@@ -149,13 +153,13 @@ function Rating() {
           d="M5.49 9.75C7 5 12.9 3 16.65 6.55l3.5-3.45A12 12 0 0 0 1.49 6.65z"
         />
       </svg>
-      <strong>5.0</strong>
-      <span className="flex gap-0.5 text-gold">
+      <strong>{fiveStarReviews}</strong>
+      <span className="flex gap-0.5 text-gold" aria-hidden="true">
         {Array.from({ length: 5 }, (_, i) => (
           <Star key={i} size={16} fill="currentColor" />
         ))}
       </span>
-      <span>{googleReviews} Google reviews</span>
+      <span>Google reviews</span>
     </a>
   );
 }
@@ -325,7 +329,7 @@ function App() {
         ease: "power3.out",
       });
       gsap.from(".art img", { opacity: 0, y: 16, duration: 0.8 });
-      gsap.from(".chart,.signature", {
+      gsap.from(".signature", {
         opacity: 0,
         y: 12,
         stagger: 0.16,
@@ -404,9 +408,14 @@ function App() {
                 with <span>Lalit Thakur</span>
               </h1>
               <p>
-                Learn with live, interactive lessons in batches of up to five
-                students. Classes are available in Hindi, Marathi and English.
+                I’m Lalit Thakur. I’ve spent {marketYears} years in the stock market
+                and {teachingYears} years teaching students how it works.
+                I’ll show you how I read a chart, plan a trade and decide when to exit.
               </p>
+              <ul className="hero-perks">
+                <li><Check size={16} /> Unlimited practice</li>
+                <li><Check size={16} /> Lifetime support</li>
+              </ul>
               <div className="actions">
                 <button className="btn" onClick={() => demo()}>
                   Book free demo <ArrowUpRight />
@@ -417,7 +426,7 @@ function App() {
               </div>
               <Rating />
             </div>
-            <Teaching />
+            <Teaching batchLimit={batchLimit} />
           </div>
         </section>
         <section className="benefits" aria-label="Academy in numbers">
@@ -575,9 +584,16 @@ function App() {
                 </li>
               ))}
             </ul>
-            <p className="partners">
-              <strong>Official partners</strong> Motilal Oswal, Upstox and Kotak
-            </p>
+            <dl className="partners">
+              <div>
+                <dt>Official partners</dt>
+                <dd>Geojit Financial and JM Financial</dd>
+              </div>
+              <div>
+                <dt>Mutual fund partners</dt>
+                <dd>Prudent.com and Nivesh.com</dd>
+              </div>
+            </dl>
           </div>
         </section>
         <section id="about-us" className="band" aria-labelledby="mentor-name">
@@ -588,29 +604,47 @@ function App() {
                 width="1274"
                 height="1235"
                 src="/lalit-mentor-navy.png"
-                alt="Lalit Thakur, mentor at LT Share Market Academy"
+                alt="Lalit Thakur, founder and mentor at LT Share Market Academy"
               />
             </figure>
             <div>
-              <div className="eyebrow">Meet your mentor</div>
+              <div className="eyebrow">Founder &amp; mentor</div>
               <h2 id="mentor-name">Lalit Thakur</h2>
               <div className="experience">
                 <dl>
                   <div>
-                    <dt>Students per batch</dt>
-                    <dd>Up to 5</dd>
+                    <dt>Market experience</dt>
+                    <dd>{marketYears} years</dd>
                   </div>
                   <div>
-                    <dt>Class languages</dt>
-                    <dd>3</dd>
+                    <dt>Teaching experience</dt>
+                    <dd>{teachingYears} years</dd>
+                  </div>
+                  <div>
+                    <dt>Students per batch</dt>
+                    <dd>Up to {batchLimit}</dd>
                   </div>
                 </dl>
               </div>
               <p>
-                At LT Share Market Academy, Lalit teaches trading through
-                practical chart exercises. You’ll work through a trade with him,
-                from spotting a setup to deciding when to exit.
+                Lalit Thakur founded LT Share Market Academy to make financial
+                education accessible to beginners, aspiring traders and investors.
+                He has passed the NISM Mutual Fund Certification Examination.
               </p>
+              <p>
+                In class, Lalit asks students to read a chart, explain their
+                decisions and identify the risks before planning a trade. These
+                exercises help students build discipline and make informed
+                decisions on their own.
+              </p>
+              <blockquote className="founder-vision">
+                <h3>Lalit’s vision</h3>
+                <p>
+                  “To make financial education accessible to everyone and help
+                  individuals become more knowledgeable, confident and responsible
+                  market participants.”
+                </p>
+              </blockquote>
               <div className="flex flex-wrap items-center gap-6 mt-8">
                 <button className="btn" onClick={() => demo()}>
                   Book free demo <ArrowUpRight />
@@ -706,7 +740,7 @@ function App() {
         <div>
           <Logo />
           <small className="block mt-3">
-            Invest in knowledge first, then in the share market.
+            Learn Before You Invest. Invest in Knowledge First.
           </small>
         </div>
         <small>

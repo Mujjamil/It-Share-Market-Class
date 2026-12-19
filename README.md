@@ -56,7 +56,7 @@ Built with React 19, Vite 8 and Tailwind CSS 4. GSAP and ScrollTrigger handle an
 | --- | --- |
 | [courses.json](courses.json) | Course titles, summaries, topics and filter categories. Each ID matches an illustration in CourseVisual.jsx. |
 | [src.jsx](src.jsx) | Navigation, mentor details, reviews, contact links and WhatsApp inquiries |
-| [Media.jsx](Media.jsx) | Hero chart, portrait, Reel IDs, covers and playback |
+| [Media.jsx](Media.jsx) | AI classroom illustration, Reel IDs, covers and playback |
 | [CourseVisual.jsx](CourseVisual.jsx) | SVG examples for each course |
 | [style.css](style.css) | Typography, colours, section layouts and responsive rules |
 | [index.html](index.html) | Page title, description, favicon and hero image preload |
@@ -69,12 +69,12 @@ Built with React 19, Vite 8 and Tailwind CSS 4. GSAP and ScrollTrigger handle an
 
 - **Courses** — Keep the course list, filter categories and corresponding visuals in the same order. Course and topic totals are calculated from the course list.
 - **Contact details** — Update the phone number, Instagram profile, Google listing, visible contact text and Maps link in `src.jsx`. Update the expected WhatsApp number in `check.mjs` too.
-- **Academy videos** — The two portrait videos under Student Success play with sound on request. Keep each MP4 and its matching JPEG poster in `public/academy/`.
+- **Academy videos** — The video under Student Success plays with sound on request. Keep the MP4 and its matching JPEG poster in `public/academy/`.
 - **Reels** — Add a muted MP4 and matching JPEG still under `public/reels/`, named with the Instagram Reel ID. Update `clips` in `Media.jsx` and `lessons` in `covers.mjs`. Run `npm run covers`, then rebuild.
 
 ## Before publishing
 
-- [ ] Keep the NIFTY 50 card and course charts identified as illustrations. They use static example data.
+- [ ] Keep the NIFTY 50 classroom screen and course charts identified as illustrations. They use static example data.
 - [ ] Verify the manually entered rating, review count, quotations, address and WhatsApp destination with the academy.
 - [ ] Confirm permission to publish the portraits, Reel excerpts, stills and branding. Review unused files in `public/` too. Vite copies that entire directory into the build.
 - [ ] Confirm the intended repository licence. The package metadata currently lists ISC.

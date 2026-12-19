@@ -19,12 +19,22 @@ try {
       if (
         !(await p
           .locator(".experience")
-          .getByText("Up to 5", { exact: true })
+          .getByText("Up to 10", { exact: true })
           .isVisible())
       )
         throw Error("Missing class size");
+      if ((await p.locator(".experience dd").allTextContents()).join() !== "16 years,7 years,Up to 10")
+        throw Error("Incorrect founder statistics");
       if (await p.locator('[href*=".pdf"], iframe[src*=".pdf"]').count())
         throw Error("Unexpected PDF link");
+      if (!(await p.locator("#about-us").getByText(/NISM Mutual Fund/).isVisible()) ||
+          (await p.locator('.rating[aria-label="250+ five-star Google reviews"]').count()) !== 2)
+        throw Error("Missing founder or review information");
+      await p.locator(".mentor-portrait img").evaluate(async img => {
+        img.scrollIntoView({behavior:"instant"});
+        await img.decode();
+      });
+      await p.locator("#about-us").screenshot({path: "/tmp/lt-founder-" + width + ".jpg", style: "header { visibility: hidden } .mentor { opacity: 1 !important; transform: none !important }"});
       const cards = p.locator(".course-card");
       const directory = p.locator(".course-directory button");
       const names = await directory.allTextContents();
@@ -61,7 +71,8 @@ try {
       }
       if (
         (await p.locator(".inclusions li:visible").count()) !== 10 ||
-        !(await p.getByText(/Motilal Oswal/).isVisible()) ||
+        !(await p.locator(".partners").getByText("Geojit Financial and JM Financial").isVisible()) ||
+        !(await p.locator(".partners").getByText("Prudent.com and Nivesh.com").isVisible()) ||
         !(await p.getByText(/Nigdi/).isVisible())
       )
         throw Error("Missing benefits, partner or branch details");
@@ -117,19 +128,16 @@ try {
         throw Error("Filter");
       if (width === 1440 || width === 390) {
         await p.locator('a[href="#academy-videos"]').click();
-        const players = p.locator("#academy-videos video");
-        if ((await players.count()) !== 2) throw Error("Missing academy videos");
-        for (const player of await players.all()) {
-          await player.evaluate(video => video.play());
-          await p.waitForFunction(video => video.currentTime > 0.4,
-            await player.elementHandle(), {timeout: 5000});
-          if (!await player.evaluate(video => video.controls && !video.muted &&
-            video.volume > 0 && video.webkitAudioDecodedByteCount > 0))
-            throw Error("Academy video audio");
-        }
-        if (!await players.first().evaluate(video => video.paused))
-          throw Error("Overlapping academy audio");
-        await players.last().evaluate(video => video.pause());
+        const player = p.locator("#academy-videos video");
+        if ((await player.count()) !== 1 || (await player.getAttribute("src")) !== "/academy/session-1.mp4")
+          throw Error("Unexpected academy video");
+        await player.evaluate(video => video.play());
+        await p.waitForFunction(video => video.currentTime > 0.4,
+          await player.elementHandle(), {timeout: 5000});
+        if (!await player.evaluate(video => video.controls && !video.muted &&
+          video.volume > 0 && video.webkitAudioDecodedByteCount > 0))
+          throw Error("Academy video audio");
+        await player.evaluate(video => video.pause());
         await p.locator("#reels").scrollIntoViewIfNeeded();
         for (const clip of await p.locator(".preview").all()) {
           if (width === 1440) await clip.hover();
